@@ -32,9 +32,8 @@
     reduced.addEventListener("change", update);
   }
 
-  /* Trailers are plain YouTube links until clicked, then play in the page:
-     in place of the link, or of the element named in data-replace. */
-  document.querySelectorAll("a[data-youtube]").forEach((link) => {
+  /* Trailers are plain YouTube links until clicked, then play in the same spot. */
+  document.querySelectorAll("a.trailer").forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
@@ -45,14 +44,17 @@
       iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
       const player = document.createElement("div");
       player.className = "trailer";
+      player.id = link.id;
       player.append(iframe);
-      const { replace } = link.dataset;
-      const target = replace ? document.getElementById(replace) : link;
-      if (replace) player.id = replace;
-      target.replaceWith(player);
-      player.scrollIntoView({ block: "nearest" });
+      link.replaceWith(player);
       iframe.focus({ preventScroll: true });
     });
+  });
+
+  /* The link in the opening jumps to the PENITENT trailer and starts it. */
+  document.querySelector(".play-link").addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    document.querySelector("a#penitent-trailer")?.click();
   });
 
   const copy = document.getElementById("copy-email");

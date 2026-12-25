@@ -338,19 +338,36 @@ footer a:hover {
   border-left: 0.6rem solid currentColor;
 }
 
+.intro {
+  display: grid;
+  gap: 2rem var(--gap);
+  align-items: center;
+  margin-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.intro > div:first-child {
+  display: grid;
+  gap: 1rem;
+}
+
 .pitch {
-  max-width: 13em;
-  margin-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.25rem);
   color: var(--white);
-  font: 400 clamp(2.125rem, 4.6vw, 3.5rem)/1.08 "IM Fell English", Georgia, serif;
+  font: 400 2.125rem/1.1 "IM Fell English", Georgia, serif;
   text-wrap: balance;
+}
+
+#games {
+  scroll-margin-top: 3rem;
+}
+
+#penitent-trailer {
+  scroll-margin-top: 12vh;
 }
 
 .clips {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.75rem 1.25rem;
-  margin-bottom: 2rem;
 }
 
 .clips video {
@@ -363,10 +380,6 @@ footer a:hover {
 .clips p {
   margin-top: 0.85rem;
   line-height: 1.45;
-}
-
-#penitent .trailer {
-  margin-bottom: 2rem;
 }
 
 /* ---------- Other games ---------- */
@@ -535,9 +548,11 @@ footer {
   .game {
     grid-template-columns: 1fr 1fr;
   }
-  /* A playing trailer gets the full width. */
-  .game:has(iframe) {
-    grid-template-columns: 1fr;
+  .intro {
+    grid-template-columns: 2fr 3fr;
+  }
+  .pitch {
+    font-size: clamp(1.625rem, 3.05vw, 2.75rem);
   }
   .pair {
     grid-template-columns: 1fr 1fr;

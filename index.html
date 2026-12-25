@@ -74,7 +74,7 @@
           <p>A first-person horror climb, coming to Steam in 2027.</p>
           <div class="stores">
             <a class="store wish" href="https://store.steampowered.com/app/5420720/PENITENT" target="_blank" rel="noopener"><img src="images/icons/steam.webp" alt="" width="96" height="96" />Wishlist on Steam</a>
-            <a class="play-link" href="https://youtu.be/D9pb5fMVs54" data-youtube="D9pb5fMVs54" data-title="PENITENT announcement trailer" data-replace="penitent-clips">Watch the trailer</a>
+            <a class="play-link" href="#penitent-trailer">Watch the trailer</a>
           </div>
         </div>
       </div>
@@ -83,8 +83,18 @@
     <div class="page">
       <main id="games">
         <section id="penitent" aria-label="PENITENT">
-          <p class="pitch">You decided to climb to Heaven yourself. Without permission.</p>
-          <ul class="clips" id="penitent-clips">
+          <div class="intro">
+            <div>
+              <p class="pitch">You decided to climb to Heaven yourself. Without permission.</p>
+              <p>Single-player, with full controller support, in English, Italian and 17 more languages.</p>
+              <p class="meta">Contains disturbing imagery, sudden loud sounds, and themes of death and religion.</p>
+            </div>
+            <a class="trailer" id="penitent-trailer" href="https://youtu.be/D9pb5fMVs54" data-youtube="D9pb5fMVs54" data-title="PENITENT announcement trailer">
+              <img src="images/penitent/trailer.jpg" alt="" width="1600" height="900" />
+              <span class="play">Announcement trailer</span>
+            </a>
+          </div>
+          <ul class="clips">
             <li>
               <video data-loop src="images/penitent/climb.mp4" poster="images/penitent/climb.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Pale hands climbing a stone wall by flashlight"></video>
               <p>Climb the Spire, hold by hold.</p>
@@ -102,7 +112,6 @@
               <p>Stare too long and it takes you. Ignore it, and it comes to make you look.</p>
             </li>
           </ul>
-          <p class="meta">Contains disturbing imagery, sudden loud sounds, and themes of death and religion.</p>
         </section>
 
         <section id="grazed" class="game">
