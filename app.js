@@ -1,4 +1,4 @@
-/* Portfolio page: gameplay loops, the climb sequence, trailers, copy email. */
+/* Portfolio page: gameplay loops, trailers, copy email. */
 (() => {
   "use strict";
 
@@ -9,13 +9,9 @@
   const onScreen = new Set();
   let paused = false;
 
-  const stage = document.querySelector(".climb-stage");
-  const scenes = [...stage.querySelectorAll("video")];
-
   const update = () => {
     videos.forEach((video) => {
-      const hidden = scenes.includes(video) && !video.classList.contains("is-active");
-      if (onScreen.has(video) && !hidden && !paused && !reduced.matches) {
+      if (onScreen.has(video) && !paused && !reduced.matches) {
         video.play().catch(() => {}); // autoplay refused: the poster stays up
       } else {
         video.pause();
@@ -34,21 +30,6 @@
       { threshold: 0.2 }
     );
     videos.forEach((video) => observer.observe(video));
-
-    /* PENITENT: each line brings up its own clip once it is past mid-screen. */
-    const lines = [...document.querySelectorAll(".climb-lines li")];
-    const lineObserver = new IntersectionObserver(
-      (entries) => {
-        const current = entries.find((entry) => entry.isIntersecting);
-        if (!current) return;
-        const index = lines.indexOf(current.target);
-        scenes.forEach((video, i) => video.classList.toggle("is-active", i === index));
-        if (scenes[index + 1] && !reduced.matches) scenes[index + 1].preload = "auto";
-        update();
-      },
-      { rootMargin: "-50% 0px -50% 0px" }
-    );
-    lines.forEach((line) => lineObserver.observe(line));
 
     /* PENITENT: look away from the creature and it moves closer. */
     const wishlist = document.getElementById("wishlist");
