@@ -45,7 +45,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IM+Fell+English&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IM+Fell+English&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="site.css" />
@@ -55,22 +55,9 @@
   <body>
     <a href="#games" class="skip">Skip to the games</a>
 
-    <!-- ============ Opening screen ============ -->
-    <div class="hero night">
-      <video
-        class="hero-video"
-        data-loop
-        src="images/penitent/hero.mp4"
-        poster="images/penitent/hero.jpg"
-        width="1600"
-        height="900"
-        muted
-        loop
-        playsinline
-        preload="none"
-        aria-hidden="true"
-        tabindex="-1"
-      ></video>
+    <!-- ============ Opening screen: PENITENT's title screen ============ -->
+    <div class="scene hero">
+      <video class="backdrop" data-loop src="images/penitent/hero.mp4" poster="images/penitent/hero.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-hidden="true"></video>
 
       <header class="site-header">
         <div class="wrap">
@@ -85,22 +72,17 @@
         </div>
       </header>
 
-      <div class="hero-body">
-        <div class="wrap">
-          <h1>I'm Luciano, a solo game developer from Italy.</h1>
-          <div class="hero-game">
-            <img src="images/penitent/logo.webp" alt="PENITENT" width="1200" height="108" />
-            <p>My next game is a first-person horror climb, coming to Steam in 2027.</p>
-            <div class="actions">
-              <a
-                class="btn"
-                href="https://store.steampowered.com/app/5420720/PENITENT"
-                target="_blank"
-                rel="noopener"
-                >Wishlist on Steam</a
-              >
-              <a class="textlink" href="#penitent-trailer">Watch the trailer</a>
-            </div>
+      <div class="wrap hero-body">
+        <h1>I'm Luciano, a solo game developer from Italy.</h1>
+        <div class="hero-game">
+          <img class="penitent-logo" src="images/penitent/logo.webp" alt="PENITENT" width="1200" height="108" />
+          <p>My next game is a first-person horror climb, coming to Steam in 2027.</p>
+          <div class="actions">
+            <a class="store wish big" href="https://store.steampowered.com/app/5420720/PENITENT" target="_blank" rel="noopener" aria-label="Wishlist PENITENT on Steam">
+                <img src="images/icons/steam.webp" alt="" width="96" height="96" />
+                <span><small>Wishlist on</small>Steam</span>
+              </a>
+            <a class="play-link" href="#penitent-trailer">Watch the trailer</a>
           </div>
         </div>
       </div>
@@ -110,246 +92,205 @@
 
     <main id="games">
       <!-- ============ PENITENT ============ -->
-      <section id="penitent" class="band night penitent" aria-label="PENITENT">
-        <div class="wrap">
-          <div class="pitch">
-            <h2>You decided to climb to Heaven yourself. Without permission.</h2>
-            <p>
-              A first-person horror climb, hunted by something that wants to be seen: stare too long
-              and it takes you, look away too long and it comes for you.
-            </p>
-          </div>
+      <section id="penitent" class="penitent" aria-label="PENITENT">
+        <div class="pitch wrap">
+          <h2>You decided to climb to Heaven yourself. Without permission.</h2>
+        </div>
 
-          <a
-            id="penitent-trailer"
-            class="trailer"
-            href="https://youtu.be/D9pb5fMVs54"
-            data-youtube="D9pb5fMVs54"
-            data-title="PENITENT announcement trailer"
-          >
+        <!-- The footage stays put while the lines scroll over it; app.js swaps the clip. -->
+        <div class="climb">
+          <div class="climb-stage">
+            <video class="is-active" data-loop src="images/penitent/climb.mp4" poster="images/penitent/climb.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Pale hands climbing a stone wall by flashlight"></video>
+            <video data-loop src="images/penitent/tower.mp4" poster="images/penitent/tower.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="The Spire seen from a small boat, rising to a light at the top"></video>
+            <video data-loop src="images/penitent/look.mp4" poster="images/penitent/look.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="A creature with a red eye climbing the wall below"></video>
+            <video data-loop src="images/penitent/giant.mp4" poster="images/penitent/giant.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="The creature up close, its red eye filling the view"></video>
+          </div>
+          <ol class="climb-lines">
+            <li><p class="wrap">Climb the Spire, hold by hold.</p></li>
+            <li><p class="wrap">The Spire rises from the sea toward Heaven: seven terraces, each with its own trial.</p></li>
+            <li><p class="wrap">Something climbs after you. While you look at it, it is bound to the rock: heavy, slow, it has to climb. Look away, and it doesn't.</p></li>
+            <li><p class="wrap">It wants to be seen. Stare too long and it takes you. Ignore it too long and it comes to make you look.</p></li>
+          </ol>
+        </div>
+
+        <div class="wrap penitent-info">
+          <a id="penitent-trailer" class="trailer" href="https://youtu.be/D9pb5fMVs54" data-youtube="D9pb5fMVs54" data-title="PENITENT announcement trailer">
             <img src="images/penitent/trailer.jpg" alt="" width="1600" height="900" loading="lazy" />
-            <span class="play">Play the PENITENT trailer</span>
+            <span class="play">Announcement trailer</span>
           </a>
-
-          <div class="clips">
-            <figure>
-              <video data-loop src="images/penitent/climb.mp4" poster="images/penitent/climb.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Two pale hands climbing a stone wall by flashlight"></video>
-              <figcaption>Climb the Spire, hold by hold.</figcaption>
-            </figure>
-            <figure>
-              <video data-loop src="images/penitent/tower.mp4" poster="images/penitent/tower.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The Spire seen from a small boat at sea"></video>
-              <figcaption>
-                The Spire rises from the sea toward Heaven: seven terraces, each with its own trial.
-              </figcaption>
-            </figure>
-            <figure>
-              <video data-loop src="images/penitent/look.mp4" poster="images/penitent/look.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Looking down at a creature with a red eye climbing the wall"></video>
-              <figcaption>
-                Something climbs after you. While you look at it, it is bound to the rock: heavy,
-                slow, it has to climb. Look away, and it doesn't.
-              </figcaption>
-            </figure>
-            <figure>
-              <video data-loop src="images/penitent/giant.mp4" poster="images/penitent/giant.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The creature up close, its red eye filling the view"></video>
-              <figcaption>
-                It wants to be seen. Stare too long and it takes you. Ignore it too long and it comes
-                to make you look.
-              </figcaption>
-            </figure>
-          </div>
 
           <div class="details">
             <div>
               <h3>What's in the game</h3>
-              <ul class="features">
-                <li>
-                  Two-handed climbing, one button per hand: every grip is yours to make. Later, the
-                  Spire lets you let go of both and leap.
-                </li>
-                <li>
-                  Trials that stack as you rise: eyes in the rock, wind you must wait out, holds that
-                  crumble if you linger.
-                </li>
-                <li>
-                  What hunts you can be struck: a falling stone can stun it, but only while you're
-                  looking.
-                </li>
-                <li>
-                  Sanctuaries along the way: a fall sends you back to the last one, not to the sea.
-                </li>
+              <ul class="rows">
+                <li>Two-handed climbing, one button per hand: every grip is yours to make. Later, the Spire lets you let go of both and leap.</li>
+                <li>Trials that stack as you rise: eyes in the rock, wind you must wait out, holds that crumble if you linger.</li>
+                <li>What hunts you can be struck: a falling stone can stun it, but only while you're looking.</li>
+                <li>Sanctuaries along the way: a fall sends you back to the last one, not to the sea.</li>
                 <li>The sea, the wind, your heartbeat, the bells.</li>
               </ul>
             </div>
             <div>
               <h3>Release</h3>
-              <dl class="facts">
+              <dl class="rows facts">
                 <div><dt>Date</dt><dd>2027</dd></div>
                 <div><dt>Platform</dt><dd>Windows, on Steam</dd></div>
                 <div><dt>Players</dt><dd>Single-player, with full controller support</dd></div>
                 <div><dt>Languages</dt><dd>English, Italian and 17 more</dd></div>
-                <div>
-                  <dt>Content</dt>
-                  <dd>Disturbing imagery, sudden loud sounds, and themes of death and religion</dd>
-                </div>
+                <div><dt>Content</dt><dd>Disturbing imagery, sudden loud sounds, and themes of death and religion</dd></div>
               </dl>
-              <div class="actions">
-                <a
-                  class="btn"
-                  href="https://store.steampowered.com/app/5420720/PENITENT"
-                  target="_blank"
-                  rel="noopener"
-                  >Wishlist on Steam</a
-                >
-              </div>
             </div>
+          </div>
+        </div>
+
+        <!-- The creature gets closer every time you scroll away and come back (app.js). -->
+        <div class="wishlist" id="wishlist">
+          <img class="creature" src="images/penitent/creature.webp" alt="" width="1400" height="1099" loading="lazy" />
+          <div class="wrap">
+            <h3>How long can you look away?</h3>
+            <p>Add PENITENT to your wishlist and Steam will email you when it's out.</p>
+            <a class="store wish big" href="https://store.steampowered.com/app/5420720/PENITENT" target="_blank" rel="noopener" aria-label="Wishlist PENITENT on Steam">
+                <img src="images/icons/steam.webp" alt="" width="96" height="96" />
+                <span><small>Wishlist on</small>Steam</span>
+              </a>
           </div>
         </div>
       </section>
 
       <!-- ============ Grazed ============ -->
-      <section id="grazed" class="band grazed">
-        <div class="wrap">
-          <div class="grazed-art">
-            <img
-              src="images/grazed/hero.jpg"
-              alt="A black square with angry green eyes swings two glowing green blades at triangles"
-              width="2400"
-              height="751"
-              loading="lazy"
-            />
-            <h2><img src="images/grazed/logo.png" alt="Grazed" width="900" height="338" loading="lazy" /></h2>
-          </div>
+      <section id="grazed" class="grazed">
+        <div class="banner">
+          <img class="backdrop" src="images/grazed/hero.jpg" alt="A black square with angry green eyes swings two glowing green blades at triangles" width="2400" height="751" loading="lazy" />
+          <h2><img src="images/grazed/logo.png" alt="Grazed" width="900" height="338" loading="lazy" /></h2>
+        </div>
 
-          <div class="grazed-main">
+        <div class="wrap">
+          <div class="split">
             <div class="copy">
               <p class="lead">The closer you get, the stronger you get.</p>
-              <p>
-                Every kill means brushing past death. Grazed is a skill-based incremental arcade
-                game: graze enemies with your blades, build your combo, and ignite absurd powers. Runs
-                last seconds to minutes. Beat your score, upgrade, repeat.
-              </p>
-              <p>Out since November 2026. 100% positive on Steam.</p>
+              <ul class="ratings">
+                <li class="on-steam"><strong>100% positive</strong> on Steam</li>
+              </ul>
+              <p>Every kill means brushing past death. Grazed is a skill-based incremental arcade game: graze enemies with your blades, build your combo, and ignite absurd powers. Runs last seconds to minutes. Beat your score, upgrade, repeat.</p>
+              <p class="meta">Out since November 2026, for Windows</p>
               <div class="actions">
-                <a
-                  class="btn"
-                  href="https://store.steampowered.com/app/5058280/Grazed__Incremental_Arcade/"
-                  target="_blank"
-                  rel="noopener"
-                  >Get Grazed on Steam</a
-                >
+              <a class="store " href="https://store.steampowered.com/app/5058280/Grazed__Incremental_Arcade/" target="_blank" rel="noopener" aria-label="Grazed on Steam">
+                <img src="images/icons/steam.webp" alt="" width="96" height="96" />
+                <span><small>Get it on</small>Steam</span>
+              </a>
               </div>
             </div>
-            <a
-              class="trailer"
-              href="https://youtu.be/gntqz3YzLZU"
-              data-youtube="gntqz3YzLZU"
-              data-title="Grazed release trailer"
-            >
+            <a class="trailer" href="https://youtu.be/gntqz3YzLZU" data-youtube="gntqz3YzLZU" data-title="Grazed release trailer">
               <img src="images/grazed/shot-5.jpg" alt="" width="1280" height="720" loading="lazy" />
-              <span class="play">Play the Grazed trailer</span>
+              <span class="play">Release trailer</span>
             </a>
           </div>
 
-          <div class="shots">
+          <div class="clips">
             <figure>
-              <img src="images/grazed/shot-3.jpg" alt="A run in white and green, combo at 138" width="1280" height="720" loading="lazy" />
-              <figcaption>Combo at 138</figcaption>
+              <video data-loop src="images/grazed/run.mp4" poster="images/grazed/run.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="A run on a warped green grid, slicing past enemies"></video>
+              <figcaption>Graze enemies to build your combo</figcaption>
             </figure>
             <figure>
-              <img src="images/grazed/shot-8.jpg" alt="Lightning and explosions across the arena, combo at 620" width="1280" height="720" loading="lazy" />
-              <figcaption>Supernova, combo at 620</figcaption>
+              <video data-loop src="images/grazed/tree.mp4" poster="images/grazed/tree.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Panning over the upgrade tree"></video>
+              <figcaption>Spend your shards on the upgrade tree</figcaption>
             </figure>
             <figure>
-              <img src="images/grazed/shot-2.jpg" alt="The upgrade tree shown after a run" width="1280" height="720" loading="lazy" />
-              <figcaption>The upgrade tree, between runs</figcaption>
+              <video data-loop src="images/grazed/supernova.mp4" poster="images/grazed/supernova.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="A late run in orange, with the combo past 400"></video>
+              <figcaption>Go supernova</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
       <!-- ============ Arcadium ============ -->
-      <section id="arcadium" class="band arcadium">
-        <div class="wrap">
-          <div class="arcadium-top">
-            <div>
-              <h2>Arcadium</h2>
-              <p>
-                The series I started with. The first game was a small shooter for phones. The third is
-                a full roguelite on Steam.
-              </p>
-            </div>
-            <img
-              src="images/arcadium/keyart.jpg"
-              alt="Arcadium key art: a grinning blue-haired pilot playing a handheld console in a cockpit, a red planet behind"
-              width="1600"
-              height="900"
-              loading="lazy"
-            />
+      <section id="arcadium" class="arcadium">
+        <div class="scene planets">
+          <video class="backdrop" data-loop src="images/arcadium/planets.mp4" poster="images/arcadium/planets.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <div class="wrap">
+            <h2><img src="images/arcadium/logo.webp" alt="Arcadium" width="900" height="153" loading="lazy" /></h2>
+            <p>The series I started with. The first game was a small shooter for phones. The third is a full roguelite on Steam.</p>
           </div>
+        </div>
 
-          <article class="odyssey">
-            <a
-              class="trailer"
-              href="https://youtu.be/_jeYYtX-CJQ"
-              data-youtube="_jeYYtX-CJQ"
-              data-title="Arcadium - Space Odyssey trailer"
-            >
-              <img src="images/arcadium/odyssey-1.jpg" alt="" width="1280" height="720" loading="lazy" />
-              <span class="play">Play the Space Odyssey trailer</span>
+        <div class="wrap">
+          <article class="split flip">
+            <a class="trailer" href="https://youtu.be/_jeYYtX-CJQ" data-youtube="_jeYYtX-CJQ" data-title="Arcadium - Space Odyssey trailer">
+              <img src="images/arcadium/keyart.jpg" alt="" width="1600" height="900" loading="lazy" />
+              <span class="play">Official trailer</span>
             </a>
             <div class="copy">
-              <h3>Arcadium - Space Odyssey</h3>
-              <p>
-                A bullet heaven roguelite set in a procedurally generated universe. Land on planets to
-                harvest resources, craft hundreds of game-breaking builds, and unleash them on
-                relentless waves of aliens.
-              </p>
-              <p>Released in 2026. 92% positive on Steam, 4.7 on the App Store.</p>
+              <h3 class="title"><img src="images/icons/odyssey.jpg" alt="" width="160" height="160" loading="lazy" />Arcadium - Space Odyssey</h3>
+              <ul class="ratings">
+                <li class="on-steam"><strong>92% positive</strong> on Steam</li>
+                <li><span class="stars" style="--score: 4.7" aria-hidden="true"></span><strong>4.7</strong><span class="sr"> out of 5</span> on the App Store</li>
+              </ul>
+              <p>A bullet heaven roguelite set in a procedurally generated universe. Land on planets to harvest resources, craft hundreds of game-breaking builds, and unleash them on relentless waves of aliens.</p>
+              <p class="meta">Released in 2026, for Windows, iOS and Android</p>
               <div class="actions">
-                <a class="btn" href="https://store.steampowered.com/app/2352670/Arcadium__Space_Odyssey/" target="_blank" rel="noopener" aria-label="Space Odyssey on Steam">Steam</a>
-                <a class="textlink" href="https://apps.apple.com/us/app/arcadium-space-odyssey/id6473653646" target="_blank" rel="noopener" aria-label="Space Odyssey on the App Store">App Store</a>
-                <a class="textlink" href="https://play.google.com/store/apps/details?id=com.ihgyug.arcadium3" target="_blank" rel="noopener" aria-label="Space Odyssey on Google Play">Google Play</a>
+              <a class="store " href="https://store.steampowered.com/app/2352670/Arcadium__Space_Odyssey/" target="_blank" rel="noopener" aria-label="Space Odyssey on Steam">
+                <img src="images/icons/steam.webp" alt="" width="96" height="96" />
+                <span><small>Get it on</small>Steam</span>
+              </a>
+              <a class="store " href="https://apps.apple.com/us/app/arcadium-space-odyssey/id6473653646" target="_blank" rel="noopener" aria-label="Space Odyssey on the App Store">
+                <img src="images/icons/app-store.webp" alt="" width="96" height="96" />
+                <span><small>Download on the</small>App Store</span>
+              </a>
+              <a class="store " href="https://play.google.com/store/apps/details?id=com.ihgyug.arcadium3" target="_blank" rel="noopener" aria-label="Space Odyssey on Google Play">
+                <img src="images/icons/play-store.webp" alt="" width="89" height="96" />
+                <span><small>Get it on</small>Google Play</span>
+              </a>
               </div>
             </div>
           </article>
 
           <div class="mobile-games">
-            <article class="mobile-game">
+            <article>
               <div class="phones">
                 <img src="images/arcadium/war-1.jpg" alt="Space War: a small ship among colorful pixel aliens" width="600" height="1067" loading="lazy" />
                 <img src="images/arcadium/war-2.jpg" alt="Space War: a later wave with one heart left" width="600" height="1067" loading="lazy" />
               </div>
               <div class="copy">
-                <h3>Arcadium - Space War</h3>
-                <p>
-                  A pixel-art shooter where you pick a ship, stack talents into a build, and try to
-                  outlast special waves and bosses.
-                </p>
-                <p>Released in 2020. 4.8 on the App Store.</p>
+                <h3 class="title"><img src="images/icons/war.jpg" alt="" width="160" height="160" loading="lazy" />Arcadium - Space War</h3>
+                <ul class="ratings">
+                  <li><span class="stars" style="--score: 4.8" aria-hidden="true"></span><strong>4.8</strong><span class="sr"> out of 5</span> on the App Store</li>
+                </ul>
+                <p>A pixel-art shooter where you pick a ship, stack talents into a build, and try to outlast special waves and bosses.</p>
+                <p class="meta">Released in 2020. <a href="https://www.youtube.com/watch?v=2ZKeM1Q5rrE" target="_blank" rel="noopener" aria-label="Space War trailer on YouTube">Watch the trailer</a></p>
                 <div class="actions">
-                  <a class="textlink" href="https://apps.apple.com/us/app/arcadium-space-war/id1553291659" target="_blank" rel="noopener" aria-label="Space War on the App Store">App Store</a>
-                  <a class="textlink" href="https://play.google.com/store/apps/details?id=com.ihgyug.arcadium2" target="_blank" rel="noopener" aria-label="Space War on Google Play">Google Play</a>
-                  <a class="textlink" href="https://www.youtube.com/watch?v=2ZKeM1Q5rrE" target="_blank" rel="noopener" aria-label="Space War trailer on YouTube">Trailer</a>
+              <a class="store " href="https://apps.apple.com/us/app/arcadium-space-war/id1553291659" target="_blank" rel="noopener" aria-label="Space War on the App Store">
+                <img src="images/icons/app-store.webp" alt="" width="96" height="96" />
+                <span><small>Download on the</small>App Store</span>
+              </a>
+              <a class="store " href="https://play.google.com/store/apps/details?id=com.ihgyug.arcadium2" target="_blank" rel="noopener" aria-label="Space War on Google Play">
+                <img src="images/icons/play-store.webp" alt="" width="89" height="96" />
+                <span><small>Get it on</small>Google Play</span>
+              </a>
                 </div>
               </div>
             </article>
 
-            <article class="mobile-game">
+            <article>
               <div class="phones">
                 <img src="images/arcadium/shooter-1.jpg" alt="Space Shooter: a red ship firing at rows of pink aliens" width="600" height="1067" loading="lazy" />
                 <img src="images/arcadium/shooter-2.jpg" alt="Space Shooter: a line of ships firing beams in every color" width="600" height="1067" loading="lazy" />
               </div>
               <div class="copy">
-                <h3>Arcadium - Space Shooter</h3>
-                <p>
-                  My first game. A one-finger arcade shooter: dodge the bullets, grab the power-ups,
-                  beat the bosses, and see how long you last.
-                </p>
-                <p>Released in 2019. 4.9 on the App Store.</p>
+                <h3 class="title"><img src="images/icons/shooter.jpg" alt="" width="160" height="160" loading="lazy" />Arcadium - Space Shooter</h3>
+                <ul class="ratings">
+                  <li><span class="stars" style="--score: 4.9" aria-hidden="true"></span><strong>4.9</strong><span class="sr"> out of 5</span> on the App Store</li>
+                </ul>
+                <p>My first game. A one-finger arcade shooter: dodge the bullets, grab the power-ups, beat the bosses, and see how long you last.</p>
+                <p class="meta">Released in 2019. <a href="https://www.youtube.com/watch?v=tX_fONFXlS8" target="_blank" rel="noopener" aria-label="Space Shooter trailer on YouTube">Watch the trailer</a></p>
                 <div class="actions">
-                  <a class="textlink" href="https://apps.apple.com/us/app/arcadium-space-shooter/id1555937672" target="_blank" rel="noopener" aria-label="Space Shooter on the App Store">App Store</a>
-                  <a class="textlink" href="https://play.google.com/store/apps/details?id=com.ihgyug.arcadium" target="_blank" rel="noopener" aria-label="Space Shooter on Google Play">Google Play</a>
-                  <a class="textlink" href="https://www.youtube.com/watch?v=tX_fONFXlS8" target="_blank" rel="noopener" aria-label="Space Shooter trailer on YouTube">Trailer</a>
+              <a class="store " href="https://apps.apple.com/us/app/arcadium-space-shooter/id1555937672" target="_blank" rel="noopener" aria-label="Space Shooter on the App Store">
+                <img src="images/icons/app-store.webp" alt="" width="96" height="96" />
+                <span><small>Download on the</small>App Store</span>
+              </a>
+              <a class="store " href="https://play.google.com/store/apps/details?id=com.ihgyug.arcadium" target="_blank" rel="noopener" aria-label="Space Shooter on Google Play">
+                <img src="images/icons/play-store.webp" alt="" width="89" height="96" />
+                <span><small>Get it on</small>Google Play</span>
+              </a>
                 </div>
               </div>
             </article>
@@ -378,11 +319,11 @@
           <div class="about-side">
             <h3>All my games</h3>
             <ul class="gamelist">
-              <li><span>2027</span><a href="#penitent">PENITENT</a><span>Windows</span></li>
-              <li><span>2026</span><a href="#grazed">Grazed</a><span>Windows</span></li>
-              <li><span>2026</span><a href="#arcadium">Arcadium - Space Odyssey</a><span>Windows, iOS, Android</span></li>
-              <li><span>2020</span><a href="#arcadium">Arcadium - Space War</a><span>iOS, Android</span></li>
-              <li><span>2019</span><a href="#arcadium">Arcadium - Space Shooter</a><span>iOS, Android</span></li>
+              <li><img src="images/icons/penitent.jpg" alt="" width="160" height="160" loading="lazy" /><div><a href="#penitent">PENITENT</a><span>Windows</span></div><span>2027</span></li>
+              <li><img src="images/icons/grazed.jpg" alt="" width="160" height="160" loading="lazy" /><div><a href="#grazed">Grazed</a><span>Windows</span></div><span>2026</span></li>
+              <li><img src="images/icons/odyssey.jpg" alt="" width="160" height="160" loading="lazy" /><div><a href="#arcadium">Arcadium - Space Odyssey</a><span>Windows, iOS, Android</span></div><span>2026</span></li>
+              <li><img src="images/icons/war.jpg" alt="" width="160" height="160" loading="lazy" /><div><a href="#arcadium">Arcadium - Space War</a><span>iOS, Android</span></div><span>2020</span></li>
+              <li><img src="images/icons/shooter.jpg" alt="" width="160" height="160" loading="lazy" /><div><a href="#arcadium">Arcadium - Space Shooter</a><span>iOS, Android</span></div><span>2019</span></li>
             </ul>
             <p>I work in Unity and C#, and have an MSc in Computer Science.</p>
           </div>
@@ -422,10 +363,6 @@
           <li><a href="https://play.google.com/store/apps/dev?id=5177674863654001962" target="_blank" rel="noopener">Google Play</a></li>
         </ul>
         <p>© <span id="year">2026</span> Luciano Bercini</p>
-        <p class="small">
-          PENITENT's creature is based on a 3D model by CharlieCatling on Sketchfab, licensed
-          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, modified.
-        </p>
       </div>
     </footer>
   </body>
