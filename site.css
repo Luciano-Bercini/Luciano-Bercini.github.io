@@ -10,7 +10,7 @@
   --gold: #ffc83d;
   --steam: #66c0f4;
   --gutter: max(5vw, 20px);
-  --space: clamp(4rem, 9vw, 8.5rem);
+  --space: clamp(3.5rem, 6vw, 5.5rem);
   --gap: clamp(2rem, 5vw, 4.5rem);
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --fell: "IM Fell English", "Iowan Old Style", Georgia, serif;
@@ -374,17 +374,18 @@ a:hover {
 }
 
 .pitch {
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2rem, 3.5vw, 3.25rem);
 }
 
 .pitch h2 {
-  font: 400 clamp(2.25rem, 4.6vw, 4rem)/1.04 var(--fell);
+  font: 400 clamp(2.125rem, 4vw, 3.5rem)/1.04 var(--fell);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 .panels {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 4px;
 }
 
@@ -392,7 +393,7 @@ a:hover {
   position: relative;
   display: flex;
   align-items: flex-end;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   isolation: isolate;
 }
@@ -415,16 +416,10 @@ a:hover {
 }
 
 .panels p {
-  padding: 1.25rem var(--gutter);
+  padding: 0.9rem;
   color: #fff;
-  font: 400 1.375rem/1.25 var(--fell);
+  font: 400 1.125rem/1.2 var(--fell);
   text-wrap: pretty;
-}
-
-.features {
-  display: grid;
-  gap: 1.25rem var(--gap);
-  padding-block: clamp(2rem, 4vw, 3.5rem);
 }
 
 .trailer {
@@ -439,6 +434,7 @@ a:hover {
 }
 
 .trailer img,
+.trailer video,
 .trailer iframe {
   position: absolute;
   inset: 0;
@@ -470,7 +466,7 @@ a:hover {
   position: relative;
   display: grid;
   align-items: center;
-  min-height: min(76vh, 680px);
+  min-height: min(52vh, 460px);
   overflow: hidden;
   isolation: isolate;
   background: radial-gradient(60% 75% at 74% 50%, #13213a, transparent), var(--night);
@@ -481,14 +477,14 @@ a:hover {
   top: 50%;
   right: 2%;
   z-index: -1;
-  width: min(50vw, 760px);
+  width: min(42vw, 600px);
   transform: translateY(-50%) scale(calc(0.72 + var(--closer, 0) * 0.14));
 }
 
 .wishlist h3 {
   max-width: 8em;
   margin-bottom: 1.25rem;
-  font: 400 clamp(2.5rem, 6.4vw, 5.5rem)/1 var(--fell);
+  font: 400 clamp(2.25rem, 5vw, 4.25rem)/1 var(--fell);
   text-wrap: balance;
   text-shadow: 0 0 0.6em var(--night);
 }
@@ -511,9 +507,7 @@ a:hover {
 
 .banner {
   position: relative;
-  aspect-ratio: 2400 / 830;
-  min-height: 340px;
-  max-height: 760px;
+  height: clamp(230px, 27vw, 480px);
   width: 100%;
   overflow: hidden;
   isolation: isolate;
@@ -536,7 +530,7 @@ a:hover {
   position: absolute;
   top: 7%;
   left: 50%;
-  width: clamp(280px, 44%, 820px);
+  width: clamp(250px, 36%, 640px);
   transform: translateX(-50%);
 }
 
@@ -547,7 +541,7 @@ a:hover {
 }
 
 .grazed .split {
-  margin-top: clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(1.5rem, 2.5vw, 2.5rem);
 }
 
 .copy > * + * {
@@ -575,20 +569,6 @@ a:hover {
   margin-top: 1.75rem;
 }
 
-.clips {
-  display: grid;
-  gap: 1.5rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-
-.clips video {
-  width: 100%;
-}
-
-.clips figcaption {
-  margin-top: 0.75rem;
-}
-
 /* ---------- Arcadium ---------- */
 
 .arcadium {
@@ -600,7 +580,7 @@ a:hover {
 .planets {
   display: grid;
   align-items: center;
-  min-height: min(82vh, 820px);
+  min-height: min(60vh, 560px);
 }
 
 .planets::before {
@@ -656,7 +636,7 @@ a:hover {
 .mobile-games {
   display: grid;
   gap: 4rem var(--gap);
-  margin-top: clamp(3.5rem, 7vw, 6rem);
+  margin-top: clamp(3rem, 4.5vw, 4rem);
 }
 
 .mobile-games article {
@@ -673,7 +653,7 @@ a:hover {
 
 .phones img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   object-fit: cover;
   object-position: top;
 }
@@ -820,22 +800,21 @@ a:hover {
 /* ---------- Screen sizes ---------- */
 
 @media (min-width: 640px) {
-  .clips {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .panels,
-  .features {
+  .mobile-games {
     grid-template-columns: 1fr 1fr;
   }
+  .panels li {
+    aspect-ratio: 16 / 9;
+  }
   .panels p {
-    padding-inline: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.375rem;
   }
 }
 
 @media (min-width: 860px) {
   .about-grid,
-  .contact-grid,
-  .mobile-games {
+  .contact-grid {
     grid-template-columns: 1fr 1fr;
   }
   .split {
@@ -850,12 +829,12 @@ a:hover {
 @media (max-width: 859px) {
   .wishlist {
     min-height: 0;
-    padding-block: 88vw 3rem;
+    padding-block: 72vw 2.5rem;
   }
   .creature {
-    top: 44vw;
-    right: 2vw;
-    width: 96vw;
+    top: 36vw;
+    right: 10vw;
+    width: 80vw;
   }
   .planets {
     min-height: 0;
@@ -878,11 +857,7 @@ a:hover {
   }
   .panels li {
     aspect-ratio: auto;
-    height: min(40vw, 68vh, 640px);
-  }
-  .features {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
+    height: min(31vw, 56vh, 520px);
   }
 }
 
