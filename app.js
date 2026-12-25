@@ -4,14 +4,12 @@
 
   /* Muted loops play only while they are on screen. */
   const videos = [...document.querySelectorAll("video[data-loop]")];
-  const toggle = document.getElementById("motion-toggle");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const onScreen = new Set();
-  let paused = false;
 
   const update = () => {
     videos.forEach((video) => {
-      if (onScreen.has(video) && !paused && !reduced.matches) {
+      if (onScreen.has(video) && !reduced.matches) {
         video.play().catch(() => {}); // autoplay refused: the poster stays up
       } else {
         video.pause();
@@ -32,7 +30,7 @@
     videos.forEach((video) => observer.observe(video));
 
     /* PENITENT: look away from the creature and it moves closer. */
-    const banner = document.getElementById("banner");
+    const hero = document.getElementById("hero");
     let seen = false;
     let closer = 0;
     new IntersectionObserver((entries) => {
@@ -42,19 +40,12 @@
         } else if (seen && closer < 4) {
           seen = false;
           closer += 1;
-          banner.style.setProperty("--closer", closer);
+          hero.style.setProperty("--closer", closer);
         }
       });
-    }).observe(banner);
+    }).observe(hero);
 
     reduced.addEventListener("change", update);
-
-    toggle.hidden = false;
-    toggle.addEventListener("click", () => {
-      paused = !paused;
-      toggle.textContent = paused ? "Play videos" : "Pause videos";
-      update();
-    });
   }
 
   /* Trailers are plain YouTube links until clicked, then play in the page:

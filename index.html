@@ -55,8 +55,11 @@
   <body>
     <a href="#games" class="skip">Skip to the games</a>
 
-    <div class="page">
-      <header class="top">
+    <!-- The creature gets closer every time you scroll away and come back (app.js). -->
+    <div class="hero" id="hero">
+      <video class="backdrop" data-loop src="images/penitent/hero.mp4" poster="images/penitent/hero.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <img class="creature" src="images/penitent/creature.webp" alt="" width="1400" height="1099" />
+      <header class="top page">
         <h1><strong>Luciano Bercini</strong> Solo game developer from Italy</h1>
         <nav aria-label="Main">
           <ul>
@@ -67,28 +70,40 @@
         </nav>
       </header>
 
+      <div class="hero-body page">
+        <div class="hero-text">
+          <h2><img src="images/penitent/logo.webp" alt="PENITENT" width="1200" height="108" /></h2>
+          <p>A first-person horror climb, coming to Steam in 2027.</p>
+          <div class="stores">
+            <a class="store wish" href="https://store.steampowered.com/app/5420720/PENITENT" target="_blank" rel="noopener"><img src="images/icons/steam.webp" alt="" width="96" height="96" />Wishlist on Steam</a>
+            <a class="play-link" href="https://youtu.be/D9pb5fMVs54" data-youtube="D9pb5fMVs54" data-title="PENITENT announcement trailer" data-replace="penitent-clips">Watch the trailer</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
       <main id="games">
-        <section id="penitent" class="penitent">
-          <!-- The creature gets closer every time you scroll away and come back (app.js). -->
-          <div class="banner" id="banner">
-            <video class="backdrop" data-loop src="images/penitent/hero.mp4" poster="images/penitent/hero.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-hidden="true"></video>
-            <img class="creature" src="images/penitent/creature.webp" alt="" width="1400" height="1099" />
-            <div class="banner-text">
-              <h2><img src="images/penitent/logo.webp" alt="PENITENT" width="1200" height="108" /></h2>
-              <p>A first-person horror climb, coming to Steam in 2027.</p>
-              <div class="stores">
-                <a class="store wish" href="https://store.steampowered.com/app/5420720/PENITENT" target="_blank" rel="noopener"><img src="images/icons/steam.webp" alt="" width="96" height="96" />Wishlist on Steam</a>
-                <a class="play-link" href="https://youtu.be/D9pb5fMVs54" data-youtube="D9pb5fMVs54" data-title="PENITENT announcement trailer" data-replace="penitent-clips">Watch the trailer</a>
-              </div>
-            </div>
-          </div>
-          <div class="clips" id="penitent-clips">
-          <video data-loop src="images/penitent/climb.mp4" poster="images/penitent/climb.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Pale hands climbing a stone wall by flashlight"></video>
-          <video data-loop src="images/penitent/tower.mp4" poster="images/penitent/tower.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="The Spire seen from a small boat, rising to a light at the top"></video>
-          <video data-loop src="images/penitent/look.mp4" poster="images/penitent/look.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A creature with a red eye climbing the wall below"></video>
-          <video data-loop src="images/penitent/giant.mp4" poster="images/penitent/giant.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="The creature up close, its red eye filling the view"></video>
-          </div>
-          <p class="pitch">You decided to climb to Heaven yourself, without permission. Something climbs after you. While you look at it, it has to climb. Look away, and it doesn't.</p>
+        <section id="penitent" aria-label="PENITENT">
+          <p class="pitch">You decided to climb to Heaven yourself. Without permission.</p>
+          <ul class="clips" id="penitent-clips">
+            <li>
+              <video data-loop src="images/penitent/climb.mp4" poster="images/penitent/climb.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Pale hands climbing a stone wall by flashlight"></video>
+              <p>Climb the Spire, hold by hold.</p>
+            </li>
+            <li>
+              <video data-loop src="images/penitent/tower.mp4" poster="images/penitent/tower.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="The Spire seen from a small boat, rising to a light at the top"></video>
+              <p>Seven terraces, each with its own trial.</p>
+            </li>
+            <li>
+              <video data-loop src="images/penitent/look.mp4" poster="images/penitent/look.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A creature with a red eye climbing the wall below"></video>
+              <p>Something climbs after you. While you look at it, it has to climb. Look away, and it doesn't.</p>
+            </li>
+            <li>
+              <video data-loop src="images/penitent/giant.mp4" poster="images/penitent/giant.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="The creature up close, its red eye filling the view"></video>
+              <p>Stare too long and it takes you. Ignore it, and it comes to make you look.</p>
+            </li>
+          </ul>
           <p class="meta">Contains disturbing imagery, sudden loud sounds, and themes of death and religion.</p>
         </section>
 
@@ -182,7 +197,6 @@
 
       <footer>
         <p>© <span id="year">2026</span> Luciano Bercini</p>
-        <button type="button" id="motion-toggle" hidden>Pause videos</button>
         <ul>
           <li><a href="https://store.steampowered.com/curator/45108115" target="_blank" rel="noopener">Steam</a></li>
           <li><a href="https://apps.apple.com/it/developer/luciano-bercini/id1553291661" target="_blank" rel="noopener">App Store</a></li>
