@@ -32,7 +32,7 @@
     videos.forEach((video) => observer.observe(video));
 
     /* PENITENT: look away from the creature and it moves closer. */
-    const wishlist = document.getElementById("wishlist");
+    const banner = document.getElementById("banner");
     let seen = false;
     let closer = 0;
     new IntersectionObserver((entries) => {
@@ -42,23 +42,24 @@
         } else if (seen && closer < 4) {
           seen = false;
           closer += 1;
-          wishlist.style.setProperty("--closer", closer);
+          banner.style.setProperty("--closer", closer);
         }
       });
-    }).observe(wishlist);
+    }).observe(banner);
 
     reduced.addEventListener("change", update);
 
     toggle.hidden = false;
     toggle.addEventListener("click", () => {
       paused = !paused;
-      toggle.textContent = paused ? "Play background videos" : "Pause background videos";
+      toggle.textContent = paused ? "Play videos" : "Pause videos";
       update();
     });
   }
 
-  /* Trailers are plain YouTube links until clicked, then play in place. */
-  document.querySelectorAll("a.trailer").forEach((link) => {
+  /* Trailers are plain YouTube links until clicked, then play in the page:
+     in place of the link, or of the element named in data-replace. */
+  document.querySelectorAll("a[data-youtube]").forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
@@ -69,10 +70,13 @@
       iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
       const player = document.createElement("div");
       player.className = "trailer";
-      player.id = link.id;
       player.append(iframe);
-      link.replaceWith(player);
-      iframe.focus();
+      const { replace } = link.dataset;
+      const target = replace ? document.getElementById(replace) : link;
+      if (replace) player.id = replace;
+      target.replaceWith(player);
+      player.scrollIntoView({ block: "nearest" });
+      iframe.focus({ preventScroll: true });
     });
   });
 
