@@ -226,6 +226,8 @@ footer a:hover {
 
 .ratings li {
   display: flex;
+  flex-wrap: wrap;
+  white-space: nowrap;
   align-items: center;
   gap: 0.4rem;
 }
@@ -249,6 +251,7 @@ footer a:hover {
 
 /* Five stars, filled up to --score. */
 .stars {
+  flex: none;
   font-size: 1.0625rem;
   line-height: 1;
   letter-spacing: 0.04em;
@@ -272,8 +275,8 @@ footer a:hover {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: min(92vh, 860px);
-  min-height: min(92svh, 860px);
+  min-height: min(84vh, 800px);
+  min-height: min(84svh, 800px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -298,15 +301,6 @@ footer a:hover {
   background: linear-gradient(transparent, var(--ground));
 }
 
-.creature {
-  position: absolute;
-  top: 48%;
-  right: max(-2vw, 50% - 680px);
-  z-index: -1;
-  width: min(48vw, 680px);
-  transform: translateY(-50%) scale(calc(0.85 + var(--closer, 0) * 0.08));
-}
-
 .hero-body {
   display: flex;
   flex: 1;
@@ -317,7 +311,7 @@ footer a:hover {
 .hero-text {
   display: grid;
   gap: 1.5rem;
-  width: min(540px, 48%);
+  width: min(600px, 100%);
 }
 
 .hero-text p {
@@ -384,8 +378,7 @@ footer a:hover {
   margin-top: clamp(3.5rem, 7vw, 5.5rem);
 }
 
-.game > div,
-.small-game > div {
+.game > div {
   display: grid;
   gap: 0.8rem;
 }
@@ -449,20 +442,53 @@ footer a:hover {
   margin-top: clamp(3.5rem, 6vw, 4.5rem);
 }
 
-.small-game {
+.card {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 1rem;
-  align-items: start;
+  grid-template: repeat(3, auto) 1fr auto auto / 56px 1fr;
+  gap: 0.8rem 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #11141c;
 }
 
-.small-game .icon {
-  width: 64px;
-  border-radius: 12px;
+/* Title and stars sit beside the icon, the rest spans the card. */
+.card > div:last-child {
+  display: contents;
 }
 
-.small-game h2 {
-  font-size: 1.1875rem;
+.card p,
+.card .stores {
+  grid-column: 1 / -1;
+}
+
+.card .icon {
+  grid-row: 2 / 4;
+  align-self: center;
+  width: 56px;
+  border-radius: 10px;
+}
+
+.card h2 {
+  align-self: end;
+  margin-bottom: -0.5rem;
+  font-size: 1.25rem;
+}
+
+.shots {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.shots img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 6px;
 }
 
 /* ---------- About, contact, footer ---------- */
@@ -519,17 +545,8 @@ footer {
 }
 
 @media (max-width: 719px) {
-  .hero-body {
-    align-items: flex-end;
-    padding-block: 82vw 3.5rem;
-  }
-  .hero-text {
-    width: 100%;
-  }
-  .creature {
-    top: calc(7rem + 40vw);
-    right: 4vw;
-    width: 92vw;
+  .backdrop {
+    object-position: 49% 100%;
   }
   .clips {
     grid-template-columns: 1fr 1fr;

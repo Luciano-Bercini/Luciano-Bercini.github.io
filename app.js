@@ -29,22 +29,6 @@
     );
     videos.forEach((video) => observer.observe(video));
 
-    /* PENITENT: look away from the creature and it moves closer. */
-    const hero = document.getElementById("hero");
-    let seen = false;
-    let closer = 0;
-    new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          seen = true;
-        } else if (seen && closer < 4) {
-          seen = false;
-          closer += 1;
-          hero.style.setProperty("--closer", closer);
-        }
-      });
-    }).observe(hero);
-
     reduced.addEventListener("change", update);
   }
 
